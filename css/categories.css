@@ -1,0 +1,395 @@
+/* ==========================================================
+   categories.css : feuille de style commune aux 3 pages
+   (disparition, transformation, métiers émergents)
+   Chaque page change seulement de couleur grâce à la classe
+   du <body> (theme-disparition, theme-transformation, ...).
+   ========================================================== */
+
+/* ---------- 1. Couleurs et réglages de base ---------- */
+:root {
+    --violet: #5428E8;
+    --bleu: #398BFF;
+    --rose: #FF8CB5;
+    --orange: #FFB45C;
+    --fond: #F7F6FF;
+    --texte: #171443;
+    --gris: #626183;
+
+    /* couleurs d'accent par défaut (remplacées par chaque thème) */
+    --accent: var(--violet);
+    --accent2: var(--bleu);
+}
+
+/* Un thème = deux couleurs d'accent différentes par page */
+.theme-disparition    { --accent: #F0801F; --accent2: #FF8CB5; }
+.theme-transformation { --accent: #398BFF; --accent2: #5428E8; }
+.theme-emergents      { --accent: #5428E8; --accent2: #FF8CB5; }
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--texte);
+    background: var(--fond);
+}
+
+::selection {
+    color: white;
+    background: var(--accent);
+}
+
+/* ---------- 2. En-tête de la catégorie (Flexbox) ---------- */
+.entete-categorie {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 8%;
+    background: linear-gradient(135deg, #ffffff, var(--fond));
+    border-bottom: 5px solid var(--accent);
+}
+
+.entete-categorie {
+    gap: 40px;
+}
+
+.image-categorie {
+    flex: 0 1 260px;
+    margin: 0;
+    animation: flotte 4s ease-in-out infinite;
+}
+
+.image-categorie img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 22px;
+    box-shadow: 0 15px 35px rgba(23, 20, 67, 0.2);
+    transition: transform 0.4s;
+}
+
+.image-categorie img:hover {
+    transform: scale(1.08);           /* zoom au survol */
+}
+
+.entete-categorie .titre {
+    flex: 1 1 420px;
+    text-align: left;
+    animation: entree 0.8s ease-out;
+}
+
+.etiquette {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 30px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: var(--accent);
+}
+
+.entete-categorie h1 {
+    margin: 16px 0 0;
+    font-size: clamp(36px, 6vw, 62px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    background: linear-gradient(90deg, var(--texte) 30%, var(--accent));
+    background-clip: text;
+    color: transparent;
+}
+
+/* ---------- 3. Menu de la page (Flexbox) ---------- */
+.navigation {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid rgba(23, 20, 67, 0.08);
+}
+
+.navigation a {
+    padding: 9px 16px;
+    border-radius: 30px;
+    color: var(--texte);
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.navigation a:hover {
+    color: white;
+    background: var(--accent);
+}
+
+.navigation a:first-child {       /* "Accueil" a un style à part */
+    border: 2px solid var(--accent);
+}
+
+/* ---------- 4. Contenu : colonne principale + aside (Flexbox) ---------- */
+.contenu {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    max-width: 1120px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.principal {
+    flex: 1 1 68%;
+    min-width: 0;                 /* évite le débordement en flex */
+}
+
+.encadre {
+    margin-bottom: 28px;
+    padding: 30px;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 10px 35px rgba(84, 40, 232, 0.07);
+    border-top: 5px solid var(--accent);
+    transition: box-shadow 0.4s;
+}
+
+.encadre:target {                 /* la section choisie dans le menu est mise en valeur */
+    box-shadow: 0 0 0 4px var(--accent2);
+}
+
+.encadre > h2 {
+    margin: 0 0 20px;
+    color: var(--accent);
+    font-size: 28px;
+    letter-spacing: -1px;
+}
+
+/* --- Section 1 : articles côte à côte (CSS Grid) --- */
+.articles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.article {
+    padding: 20px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(57, 139, 255, 0.10), rgba(255, 140, 181, 0.12));
+    transition: transform 0.3s;
+}
+
+.article:hover {
+    transform: translateY(-6px);
+}
+
+.article h3 {
+    margin: 0 0 8px;
+}
+
+.article p {
+    margin: 0;
+    color: #4a4a6e;
+}
+
+/* --- Section 2 : liste numérotée des métiers --- */
+.liste-metiers {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: metier;
+}
+
+.liste-metiers li {
+    position: relative;
+    margin-bottom: 12px;
+    padding: 18px 18px 18px 64px;
+    border-radius: 14px;
+    counter-increment: metier;
+}
+
+.liste-metiers li:nth-child(odd) {    /* une ligne sur deux est colorée */
+    background: rgba(84, 40, 232, 0.05);
+}
+
+.liste-metiers li::before {           /* numéro 01, 02, 03 ... */
+    content: "0" counter(metier);
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    color: var(--accent);
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.liste-metiers h3 {
+    margin: 0 0 4px;
+}
+
+.liste-metiers p {
+    margin: 0 0 6px;
+    color: #4a4a6e;
+}
+
+.liste-metiers .techno {              /* ligne "Technologie : ..." */
+    font-size: 15px;
+}
+
+.techno mark {
+    padding: 2px 8px;
+    border-radius: 8px;
+    color: var(--texte);
+    background: var(--orange);
+}
+
+/* --- Section 3 : compétences (CSS Grid, 2 colonnes) --- */
+.competences {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 0;
+}
+
+.competences div {
+    padding: 16px 18px;
+    border-left: 5px solid var(--accent2);
+    border-radius: 0 12px 12px 0;
+    background: var(--fond);
+}
+
+.competences dt {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.competences dd {
+    margin: 4px 0 0;
+    color: #4a4a6e;
+}
+
+/* ---------- 5. Colonne latérale <aside> (Flexbox) ---------- */
+aside {
+    position: sticky;
+    top: 80px;
+    flex: 1 1 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 10px 35px rgba(84, 40, 232, 0.07);
+}
+
+aside h2 {
+    margin: 0;
+    color: var(--accent);
+}
+
+aside iframe {
+    width: 100%;
+    height: 190px;
+    border: 0;
+    border-radius: 12px;
+}
+
+aside p {
+    margin: 0;
+    color: var(--gris);
+    font-size: 14px;
+}
+
+/* ---------- 6. Pied de page (Flexbox) ---------- */
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    color: #D8D5F5;
+    background: var(--texte);
+}
+
+footer p {
+    margin: 0 0 14px;
+}
+
+.pied-liens {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+}
+
+.pied-liens a {
+    color: white;
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent2);
+    transition: color 0.25s;
+}
+
+.pied-liens a:hover {
+    color: var(--accent2);
+}
+
+a[target="_blank"]::after {
+    content: " ↗";
+}
+
+/* ---------- 7. Animation ---------- */
+@keyframes entree {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flotte {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+}
+
+/* ---------- 8. Responsive (media queries) ---------- */
+
+/* Grands écrans */
+@media (min-width: 1400px) {
+    body { font-size: 18px; }
+    .contenu { max-width: 1280px; }
+}
+
+/* Tablettes : l'aside passe sous le contenu */
+@media (max-width: 850px) {
+    .entete-categorie {
+        padding: 45px 6%;
+        flex-direction: column;
+    }
+    .entete-categorie .titre { text-align: center; flex: none; }
+    .image-categorie { flex: none; width: 60%; max-width: 240px; }
+    .contenu {
+        flex-direction: column;
+    }
+    .principal, aside {
+        flex: none;
+        width: 100%;
+    }
+    aside {
+        position: static;
+    }
+}
+
+/* Téléphones */
+@media (max-width: 550px) {
+    .navigation {
+        flex-direction: column;
+        text-align: center;
+    }
+    .encadre {
+        padding: 20px;
+    }
+}

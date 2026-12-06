@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Humain et machine qui collaborent">
+  <title>Humain et machine qui collaborent</title>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#398BFF"/><stop offset="1" stop-color="#5428E8"/></linearGradient></defs>
+  <rect width="400" height="300" rx="28" fill="url(#g)"/>
+  <circle cx="340" cy="50" r="60" fill="#fff" opacity=".12"/><circle cx="50" cy="260" r="80" fill="#fff" opacity=".10"/>
+  <circle cx="130" cy="110" r="32" fill="#fff"/><rect x="85" y="150" width="90" height="85" rx="30" fill="#fff"/>
+  <rect x="235" y="85" width="85" height="70" rx="16" fill="#fff"/><circle cx="256" cy="118" r="8" fill="#5428E8"/><circle cx="299" cy="118" r="8" fill="#5428E8"/>
+  <rect x="225" y="165" width="105" height="70" rx="16" fill="#fff" opacity=".9"/>
+  <path d="M178 195 H222" stroke="#FFB45C" stroke-width="10" stroke-linecap="round"/><path d="M210 180 L225 195 L210 210" fill="none" stroke="#FFB45C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
