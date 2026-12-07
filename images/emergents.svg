@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Nouvelle profession : ampoule et étincelles">
-  <title>Nouvelle profession : ampoule et étincelles</title>
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5428E8"/><stop offset="1" stop-color="#FF8CB5"/></linearGradient></defs>
-  <rect width="400" height="300" rx="28" fill="url(#g)"/>
-  <circle cx="340" cy="50" r="60" fill="#fff" opacity=".12"/><circle cx="50" cy="260" r="80" fill="#fff" opacity=".10"/>
-  <circle cx="200" cy="130" r="62" fill="#fff"/><rect x="170" y="190" width="60" height="22" rx="8" fill="#fff"/><rect x="178" y="218" width="44" height="14" rx="7" fill="#fff"/>
-  <path d="M175 135 L195 110 L205 140 L225 115" fill="none" stroke="#FFB45C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-  <g fill="#fff"><path d="M70 90 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8z"/><path d="M335 200 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z"/></g>
-</svg>
